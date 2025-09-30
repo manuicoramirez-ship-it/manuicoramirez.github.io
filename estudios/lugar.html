@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNAJMA - Universidad Nacional José María Arguedas</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      margin: 0;
+      color: #f0f0f0;
+      background: linear-gradient(135deg, #0d0d0d, #1b0033, #001f4d);
+      background-size: 300% 300%;
+      animation: fondoAnimado 12s ease infinite;
+    }
+
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      color: #6cfaff;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 0 20px #6cfaff;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      text-shadow: 0 0 12px #6cfaff, 0 0 25px #9400ff;
+    }
+
+    nav {
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 14px;
+      border-bottom: 2px solid rgba(108, 250, 255, 0.4);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #eaeaea;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #6cfaff;
+      text-shadow: 0 0 8px #9400ff;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 25px;
+      background: rgba(15, 15, 15, 0.8);
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(148, 0, 255, 0.4);
+      backdrop-filter: blur(8px);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section h2 {
+      color: #6cfaff;
+      border-bottom: 2px solid #9400ff;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 8px #9400ff;
+    }
+
+    section img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+      box-shadow: 0 0 20px rgba(108, 250, 255, 0.5);
+      transition: transform 0.4s ease;
+    }
+
+    section img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #aaa;
+      margin-top: 30px;
+      border-top: 2px solid rgba(148, 0, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>UNAJMA</h1>
+    <p>Universidad Nacional José María Arguedas</p>
+  </header>
+
+  <section id="historia">
+    <h2>Historia</h2>
+    <p>
+      La Universidad Nacional José María Arguedas (UNAJMA) fue creada en el año 2004 
+      en la ciudad de Andahuaylas, Apurímac, con el propósito de brindar educación 
+      superior pública de calidad y formar profesionales comprometidos con el desarrollo 
+      regional y nacional. Su nombre rinde homenaje al gran escritor y antropólogo 
+      José María Arguedas, símbolo de identidad cultural y compromiso social.
+    </p>
+    <img src="unajma.jpeg" alt="Universidad Nacional José María Arguedas">
+  </section>
+
+  <section id="ingenieria">
+    <h2>Ingeniería de Sistemas</h2>
+    <p>
+      La carrera de Ingeniería de Sistemas de la UNAJMA forma profesionales capaces 
+      de diseñar, desarrollar y gestionar soluciones tecnológicas que transformen 
+      la realidad social y económica. Los estudiantes aprenden programación, 
+      bases de datos, redes, inteligencia artificial y gestión de proyectos, 
+      aplicando innovación y creatividad.
+    </p>
+    <img src="sistemas.jpeg" alt="Ingeniería de Sistemas">
+  </section>
+
+  <section id="galeria">
+    <h2>Galería</h2>
+    <img src="campus.jpeg" alt="Campus UNAJMA">
+    <img src="modernas.jpeg" alt="Aulas modernas">
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p><strong>Dirección:</strong> Av. Perú s/n, Talavera - Andahuaylas, Apurímac, Perú</p>
+    <p><strong>Teléfono:</strong> (083) 321145</p>
+    <p><strong>Web oficial:</strong> <a href="https://www.unajma.edu.pe" target="_blank">www.unajma.edu.pe</a></p>
+  </section>
+
+  <footer>
+    &copy; 2025 UNAJMA - Universidad Nacional José María Arguedas | Ingeniería de Sistemas
+  </footer>
+
+</body>
+</html>

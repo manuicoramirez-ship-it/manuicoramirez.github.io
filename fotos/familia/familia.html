@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galería Neon</title>
+  <style>
+    :root{
+      --bg1:#0a0f1f;
+      --bg2:#1a1f33;
+      --accent1:#ff6ec7;
+      --accent2:#6ee7b7;
+      --accent3:#7dd3fc;
+      --muted:#a5b4c7;
+      --radius:18px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:radial-gradient(circle at top left, rgba(255,110,199,0.2), transparent 40%),
+                 radial-gradient(circle at bottom right, rgba(109,231,183,0.2), transparent 40%),
+                 linear-gradient(160deg, var(--bg1), var(--bg2));
+      color:#f1f5f9;
+      min-height:100vh;
+      padding:32px;
+      overflow-x:hidden;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:48px;
+      animation: fadeIn 1s ease forwards;
+    }
+    header h1{
+      font-size:2.8rem;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:12px;
+      text-shadow:0 0 18px rgba(255,110,199,0.5);
+    }
+    header p{
+      font-size:1.1rem;
+      color:var(--muted);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:26px;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+    .card{
+      position:relative;
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:linear-gradient(145deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 12px 30px rgba(0,0,0,0.6);
+      transition:transform .4s ease, box-shadow .4s ease;
+      cursor:pointer;
+    }
+    .card:hover{
+      transform:translateY(-12px) scale(1.05);
+      box-shadow:0 20px 50px rgba(0,0,0,0.9), 0 0 25px rgba(110,231,183,0.4);
+    }
+
+    .thumb{
+      overflow:hidden;
+      height:200px;
+    }
+    .thumb img{
+      width:100%; height:100%; object-fit:cover;
+      transition: transform .6s ease;
+    }
+    .card:hover .thumb img{
+      transform:scale(1.15);
+    }
+
+    .meta{
+      padding:18px;
+    }
+    .title{
+      font-size:1.2rem;
+      font-weight:600;
+      margin-bottom:8px;
+      color:#fff;
+    }
+    .sub{
+      font-size:0.95rem;
+      color:var(--muted);
+      margin-bottom:12px;
+    }
+    .caption{
+      font-size:0.85rem;
+      color:#cbd5e1;
+    }
+
+    .tag{
+      display:inline-block;
+      margin-top:14px;
+      font-size:0.8rem;
+      padding:6px 14px;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+      color:#0a0f1f;
+      font-weight:600;
+      box-shadow:0 0 10px rgba(255,110,199,0.6);
+    }
+
+    footer{
+      margin-top:50px;
+      text-align:center;
+      font-size:0.95rem;
+      color:var(--muted);
+      animation: fadeIn 1.4s ease forwards;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌌 Galería de mi Familia 🌌</h1>
+    <p>Un espacio brillante y moderno para mis recuerdos</p>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <div class="thumb">
+        <img src="cachimbada.jpg" alt="cachimbada">
+      </div>
+      <div class="meta">
+        <h3 class="title">Cachimbada de la Univercidad</h3>
+        <p class="sub">Andahuaylas, Perú</p>
+        <p class="caption">Cuando ingresé a la universidad tuve mi cachimbada. Fue una experiencia divertida y diferente, llena de bromas y momentos que nunca olvidaré. Ese día sentí que realmente comenzaba una nueva etapa en mi vida, con nuevos amigos, retos y recuerdos que quedarán para siempre.</p>
+        <span class="tag">Cachimbo</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="ingreso.jpg" alt="Ingresantes">
+      </div>
+      <div class="meta">
+        <h3 class="title">Mi ingreso a la universidad</h3>
+        <p class="sub">Casa, 2024</p>
+        <p class="caption">Cuando ingresé a la universidad fue uno de los momentos más emocionantes de mi vida, y lo fue aún más porque mi hermana también logró hacerlo al mismo tiempo. Compartir esa alegría juntos nos llenó de orgullo a toda la familia. Fue una etapa que marcó el inicio de nuevos sueños, retos y oportunidades, sabiendo que los dos estábamos dando un gran paso hacia nuestro futuro.</p>
+        <span class="tag">Universitario</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="todafamilia.jpg" alt="todamifamilia">
+      </div>
+      <div class="meta">
+        <h3 class="title">Toda mi familia</h3>
+        <p class="sub">Sondor - Pacucha</p>
+        <p class="caption">Fui de paseo con toda mi familia al Sondor de Pacucha, un lugar lleno de historia y rodeado de paisajes hermosos. Caminamos por el complejo arqueológico, vimos la gran pirámide de piedra y desde lo alto disfrutamos de una vista increíble de la laguna de Pacucha. Fue un día especial porque compartimos juntos, tomamos muchas fotos y aprendimos sobre la cultura Chanka. Sin duda, una experiencia inolvidable en familia.</p>
+        <span class="tag">Paseo</span>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+     Hecho con 💜 y 💡 — Personalizado de mis imágenes en <code> fotos </code>.
+  </footer>
+</body>
+</html>

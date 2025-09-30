@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Cursos - Semestre V</title>
+  <style>
+    /* Estilos generales */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary-color: #6c63ff;
+      --secondary-color: #ff6584;
+      --dark-bg: #121212;
+      --dark-card: #1e1e1e;
+      --dark-text: #e0e0e0;
+      --accent-color: #00d4ff;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--dark-text);
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Encabezado */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 15px rgba(108, 99, 255, 0.3);
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #aaa;
+    }
+
+    /* Grid de cursos */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .course-card {
+      background-color: var(--dark-card);
+      border-radius: 12px;
+      padding: 25px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .course-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      border-color: rgba(108, 99, 255, 0.3);
+    }
+
+    .course-code {
+      font-size: 0.9rem;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .course-name {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .course-semester {
+      font-size: 0.9rem;
+      color: #888;
+      margin-bottom: 15px;
+    }
+
+    .course-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      opacity: 0.8;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background-color: var(--dark-card);
+      margin: 5% auto;
+      max-width: 800px;
+      border-radius: 12px;
+      padding: 30px;
+      position: relative;
+      animation: modalFadeIn 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #aaa;
+      transition: color 0.3s;
+    }
+
+    .close-btn:hover {
+      color: white;
+    }
+
+    .modal-header {
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 15px;
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      margin-bottom: 5px;
+      color: white;
+    }
+
+    .modal-subtitle {
+      color: #aaa;
+      font-size: 1rem;
+    }
+
+    .resources-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .resource-card {
+      background-color: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .resource-card:hover {
+      background-color: rgba(0, 0, 0, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .resource-title {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .resource-link {
+      display: inline-block;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: color 0.3s;
+    }
+
+    .resource-link:hover {
+      color: var(--accent-color);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #777;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .resources-list {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Mis Cursos - Semestre V</h1>
+      <p class="subtitle">Programa de Ingeniería de Sistemas</p>
+    </header>
+
+    <div class="courses-grid">
+      <!-- Curso 1 -->
+      <div class="course-card" data-course="IIAD51">
+        <div class="course-icon">🧪</div>
+        <div class="course-code">IIAD51 - EPIS - 202502</div>
+        <h2 class="course-name">DESARROLLO EXPERIMENTAL E INNOVACION TECNOLOGICA</h2>
+        <div class="course-semester">Semestre V</div>
+      </div>
+
+      <!-- Curso 2 -->
+      <div class="course-card" data-course="IIAD52">
+        <div class="course-icon">💻</div>
+        <div class="course-code">IIAD52 - EPIS - 202502</div>
+        <h2 class="course-name">SISTEMAS DE INFORMACION</h2>
+        <div class="course-semester">Semestre V</div>
+      </div>
+
+      <!-- Curso 3 -->
+      <div class="course-card" data-course="IIAD53">
+        <div class="course-icon">🌐</div>
+        <div class="course-code">IIAD53 - EPIS - 202502</div>
+        <h2 class="course-name">PROGRAMACION WEB</h2>
+        <div class="course-semester">Semestre V</div>
+      </div>
+
+      <!-- Curso 4 -->
+      <div class="course-card" data-course="IIAD54">
+        <div class="course-icon">🔌</div>
+        <div class="course-code">IIAD54 - EPIS - 202502</div>
+        <h2 class="course-name">SISTEMAS DIGITALES</h2>
+        <div class="course-semester">Semestre V</div>
+      </div>
+
+      <!-- Curso 5 -->
+      <div class="course-card" data-course="IIAD55">
+        <div class="course-icon">📡</div>
+        <div class="course-code">IIAD55 - EPIS - 202502</div>
+        <h2 class="course-name">REDES DE COMPUTADORA I</h2>
+        <div class="course-semester">Semestre V</div>
+      </div>
+
+      <!-- Curso 6 -->
+      <div class="course-card" data-course="IIAD56">
+        <div class="course-icon">🗄️</div>
+        <div class="course-code">IIAD56 - EPIS - 202502</div>
+        <h2 class="course-name">BASE DE DATOS II</h2>
+        <div class="course-semester">Semestre V</div>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="courseModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalCourseName">Nombre del Curso</h2>
+          <p class="modal-subtitle" id="modalCourseCode">Código del Curso</p>
+        </div>
+        <div class="resources-list" id="resourcesContainer"></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2024 - Mis Cursos - Todos los derechos reservados</p>
+    </footer>
+  </div>
+
+  <script>
+    // Recursos por curso con enlaces reales
+    const courseResources = {
+      "IIAD51": [
+        { title: "Innovación y Desarrollo Tecnológico", link: "https://www.bbva.com/es/innovacion/innovacion-tecnologica/" },
+        { title: "Metodologías de Investigación Experimental", link: "https://es.khanacademy.org/science/hs-biology/hs-biology-foundations/hs-biology-science/a/experimental-design-article" },
+        { title: "Gestión de Proyectos de Innovación", link: "https://www.ie.edu/es/emprendimiento/noticias/casos-de-exito-en-innovacion-tecnologica/" },
+        { title: "Casos de Éxito en Innovación Tecnológica", link: "https://www.ie.edu/es/emprendimiento/noticias/casos-de-exito-en-innovacion-tecnologica/" }
+      ],
+      "IIAD52": [
+        { title: "Sistemas de Información Gerencial", link: "https://www.gestiopolis.com/sistemas-de-informacion-gerencial/" },
+        { title: "Análisis y Diseño de Sistemas", link: "https://www.uv.mx/personal/eponce/files/2012/09/Analisis-y-diseno-de-sistemas.pdf" },
+        { title: "Gestión de Sistemas de Información", link: "https://www.redalyc.org/pdf/708/70829249010.pdf" },
+        { title: "Auditoría de Sistemas de Información", link: "https://www.eumed.net/libros-gratis/2010f/835/index.htm" }
+      ],
+      "IIAD53": [
+        { title: "Desarrollo Web con HTML5, CSS3 y JavaScript", link: "https://developer.mozilla.org/es/docs/Learn/Getting_started_with_the_web" },
+        { title: "Frameworks Modernos para Desarrollo Web", link: "https://www.hostinger.es/tutoriales/frameworks-de-javascript" },
+        { title: "Programación del Lado del Servidor", link: "https://developer.mozilla.org/es/docs/Learn/Server-side" },
+        { title: "Desarrollo de Aplicaciones Web Responsive", link: "https://www.w3schools.com/css/css_rwd_intro.asp" }
+      ],
+      "IIAD54": [
+        { title: "Fundamentos de Sistemas Digitales", link: "https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-111-introductory-digital-systems-laboratory-fall-2002/" },
+        { title: "Diseño Lógico y Circuitos Digitales", link: "https://es.khanacademy.org/computing/computer-science" },
+        { title: "Microprocesadores y Microcontroladores", link: "https://www.ti.com/microcontrollers-mcus-processors/overview.html" },
+        { title: "Sistemas Embebidos y Aplicaciones", link: "https://www.arm.com/what-is/embedded-systems" }
+      ],
+      "IIAD55": [
+        { title: "Redes de Computadoras: Un Enfoque Descendente", link: "https://gaia.cs.umass.edu/kurose_ross/index.php" },
+        { title: "Protocolos de Comunicación y Redes", link: "https://www.redeszone.net/tutoriales/redes-cable/protocolos-comunicacion-red/" },
+        { title: "Administración de Redes", link: "https://www.uv.mx/personal/cgonzalez/files/2013/09/Administracion-de-Redes.pdf" },
+        { title: "Seguridad en Redes de Computadoras", link: "https://www.incibe.es/aprendeciberseguridad/seguridad-redes" }
+      ],
+      "IIAD56": [
+        { title: "Bases de Datos: Diseño, Implementación y Administración", link: "https://openlibra.com/es/book/manual-de-bases-de-datos" },
+        { title: "SQL Avanzado y Optimización", link: "https://www.sqlshack.com/es/optimizacion-de-consultas-sql-server/" },
+        { title: "Bases de Datos NoSQL", link: "https://aws.amazon.com/es/nosql/" },
+        { title: "Data Warehousing y Minería de Datos", link: "https://www.oracle.com/lad/data/what-is-a-data-warehouse/" }
+      ]
+    };
+
+    // DOM
+    const courseCards = document.querySelectorAll('.course-card');
+    const modal = document.getElementById('courseModal');
+    const closeBtn = document.querySelector('.close-btn');
+    const modalCourseName = document.getElementById('modalCourseName');
+    const modalCourseCode = document.getElementById('modalCourseCode');
+    const resourcesContainer = document.getElementById('resourcesContainer');
+
+    // Abrir modal
+    courseCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const courseCode = card.getAttribute('data-course');
+        const courseName = card.querySelector('.course-name').textContent;
+        const fullCourseCode = card.querySelector('.course-code').textContent;
+
+        modalCourseName.textContent = courseName;
+        modalCourseCode.textContent = fullCourseCode;
+
+        loadCourseResources(courseCode);
+
+        modal.style.display = 'block';
+      });
+    });
+
+    // Cerrar modal
+    closeBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // Cargar recursos
+    function loadCourseResources(courseCode) {
+      resourcesContainer.innerHTML = '';
+      if (courseResources[courseCode]) {
+        courseResources[courseCode].forEach(resource => {
+          const resourceCard = document.createElement('div');
+          resourceCard.className = 'resource-card';
+          resourceCard.innerHTML = `
+            <h3 class="resource-title">${resource.title}</h3>
+            <a href="${resource.link}" target="_blank" class="resource-link">Ver recurso →</a>
+          `;
+          resourcesContainer.appendChild(resourceCard);
+        });
+      } else {
+        resourcesContainer.innerHTML = '<p>No hay recursos disponibles para este curso.</p>';
+      }
+    }
+  </script>
+</body>
+</html>

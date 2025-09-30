@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Redes y Plataformas de Programación</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores */
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #564FD8;
+            --secondary: #FF6584;
+            --dark-bg: #0F0F1B;
+            --dark-card: #1A1A2E;
+            --dark-text: #E2E2E2;
+            --dark-border: #2D2D44;
+            --accent: #00D4AA;
+        }
+
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* Header */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 15, 27, 0.9), rgba(15, 15, 27, 0.9)), 
+                        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .code-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(108, 99, 255, 0.5);
+            border: 3px solid var(--accent);
+        }
+
+        .code-icon i {
+            font-size: 50px;
+            color: white;
+        }
+
+        /* Navegación */
+        nav {
+            background-color: rgba(15, 15, 27, 0.95);
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        /* Tarjetas de redes sociales */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .platform-card {
+            background: linear-gradient(145deg, var(--dark-card), #1E1E32);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            border: 1px solid var(--dark-border);
+            position: relative;
+        }
+
+        .platform-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .platform-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(108, 99, 255, 0.2);
+        }
+
+        .platform-header {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .platform-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .platform-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .platform-content {
+            padding: 1.5rem;
+        }
+
+        .platform-description {
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+        }
+
+        .platform-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .platform-link {
+            display: block;
+            text-align: center;
+            padding: 0.8rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .platform-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+        }
+
+        /* Sección de programación */
+        .coding-section {
+            background: linear-gradient(rgba(15, 15, 27, 0.9), rgba(15, 15, 27, 0.9)), 
+                        url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill {
+            background: var(--dark-card);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            width: 150px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--dark-border);
+        }
+
+        .skill:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .skill-name {
+            font-weight: 600;
+        }
+
+        /* Sección de contacto */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--dark-card);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--dark-border);
+        }
+
+        .contact-info p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .email-link {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .email-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, #0A0A15, #151525);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Botón de scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 99;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .platforms-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem;
+            }
+            
+            .platforms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .skills-container {
+                gap: 1rem;
+            }
+            
+            .skill {
+                width: 120px;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">Mi Mundo Digital</div>
+            <ul class="nav-links">
+                <li><a href="#redes">Redes Sociales</a></li>
+                <li><a href="#programacion">Programación</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="code-icon">
+                <i class="fas fa-code"></i>
+            </div>
+            <h1>Mis Redes y Plataformas</h1>
+            <p>Descubre todas las redes sociales y plataformas de programación donde puedes encontrarme y seguir mi trabajo.</p>
+            <a href="#redes" class="email-link" style="margin-top: 20px;">Explorar Plataformas</a>
+        </div>
+    </section>
+
+    <!-- Sección de Redes Sociales -->
+    <section id="redes">
+        <div class="container">
+            <h2 class="section-title">Mis Redes Sociales</h2>
+            <div class="platforms-grid">
+                <!-- GitHub -->
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-icon" style="background: #333;">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <div class="platform-name">GitHub</div>
+                    </div>
+                    <div class="platform-content">
+                        <p class="platform-description">Donde almaceno todos mis proyectos de código abierto y colaboro con otros desarrolladores.</p>
+                        <div class="platform-stats">
+                            <div class="stat">
+                                <div class="stat-value">50+</div>
+                                <div class="stat-label">Repositorios</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">120</div>
+                                <div class="stat-label">Seguidores</div>
+                            </div>
+                        </div>
+                        <a href="#" class="platform-link">Visitar Perfil</a>
+                    </div>
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-icon" style="background: #0077B5;">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <div class="platform-name">LinkedIn</div>
+                    </div>
+                    <div class="platform-content">
+                        <p class="platform-description">Mi perfil profesional donde comparto mi experiencia, logros y me conecto con otros profesionales.</p>
+                        <div class="platform-stats">
+                            <div class="stat">
+                                <div class="stat-value">500+</div>
+                                <div class="stat-label">Conexiones</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">10</div>
+                                <div class="stat-label">Recomendaciones</div>
+                            </div>
+                        </div>
+                        <a href="#" class="platform-link">Ver Perfil</a>
+                    </div>
+                </div>
+
+                <!-- Twitter -->
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-icon" style="background: #1DA1F2;">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <div class="platform-name">Twitter</div>
+                    </div>
+                    <div class="platform-content">
+                        <p class="platform-description">Donde comparto pensamientos sobre tecnología, programación y me mantengo al día con las tendencias.</p>
+                        <div class="platform-stats">
+                            <div class="stat">
+                                <div class="stat-value">1.2K</div>
+                                <div class="stat-label">Seguidores</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">850</div>
+                                <div class="stat-label">Tweets</div>
+                            </div>
+                        </div>
+                        <a href="#" class="platform-link">Seguir</a>
+                    </div>
+                </div>
+
+                <!-- Instagram -->
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-icon" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="platform-name">Instagram</div>
+                    </div>
+                    <div class="platform-content">
+                        <p class="platform-description">Donde comparto momentos de mi vida diaria como desarrollador y aficionado a la tecnología.</p>
+                        <div class="platform-stats">
+                            <div class="stat">
+                                <div class="stat-value">800</div>
+                                <div class="stat-label">Seguidores</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">150</div>
+                                <div class="stat-label">Publicaciones</div>
+                            </div>
+                        </div>
+                        <a href="#" class="platform-link">Seguir</a>
+                    </div>
+                </div>
+
+                <!-- YouTube -->
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-icon" style="background: #FF0000;">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div class="platform-name">YouTube</div>
+                    </div>
+                    <div class="platform-content">
+                        <p class="platform-description">Canal donde subo tutoriales de programación, reviews de tecnología y proyectos en vivo.</p>
+                        <div class="platform-stats">
+                            <div class="stat">
+                                <div class="stat-value">5K</div>
+                                <div class="stat-label">Suscriptores</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">45</div>
+                                <div class="stat-label">Videos</div>
+                            </div>
+                        </div>
+                        <a href="#" class="platform-link">Suscribirse</a>
+                    </div>
+                </div>
+
+                <!-- Discord -->
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-icon" style="background: #5865F2;">
+                            <i class="fab fa-discord"></i>
+                        </div>
+                        <div class="platform-name">Discord</div>
+                    </div>
+                    <div class="platform-content">
+                        <p class="platform-description">Comunidad donde ayudo a otros desarrolladores, comparto conocimientos y colaboro en proyectos.</p>
+                        <div class="platform-stats">
+                            <div class="stat">
+                                <div class="stat-value">300+</div>
+                                <div class="stat-label">Miembros</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">Canales</div>
+                            </div>
+                        </div>
+                        <a href="#" class="platform-link">Unirse</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Programación -->
+    <section id="programacion" class="coding-section">
+        <div class="container">
+            <h2 class="section-title">Plataformas de Programación</h2>
+            <div class="platforms-grid">
+                <!-- Stack Overflow -->
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-icon" style="background: #F48024;">
+                            <i class="fab fa-stack-overflow"></i>
+                        </div>
+                        <div class="platform-name">Stack Overflow</div>
+                    </div>
+                    <div class="platform-content">
+                        <p class="platform-description">Perfil donde respondo preguntas de la comunidad y comparto mi conocimiento en desarrollo.</p>
+                        <div class="platform-stats">
+                            <div class="stat">
+                                <div class="stat-value">5.2K</div>
+                                <div class="stat-label">Reputación</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">120</div>
+                                <div class="stat-label">Respuestas</div>
+                            </div>
+                        </div>
+                        <a href="#" class="platform-link">Ver Perfil</a>
+                    </div>
+                </div>
+
+                <!-- CodePen -->
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-icon" style="background: #000;">
+                            <i class="fab fa-codepen"></i>
+                        </div>
+                        <div class="platform-name">CodePen</div>
+                    </div>
+                    <div class="platform-content">
+                        <p class="platform-description">Donde experimento con código front-end, creo prototipos y comparto mis creaciones.</p>
+                        <div class="platform-stats">
+                            <div class="stat">
+                                <div class="stat-value">85</div>
+                                <div class="stat-label">Pens</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">1.5K</div>
+                                <div class="stat-label">Seguidores</div>
+                            </div>
+                        </div>
+                        <a href="#" class="platform-link">Ver Proyectos</a>
+                    </div>
+                </div>
+
+                <!-- HackerRank -->
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-icon" style="background: #00EA64;">
+                            <i class="fab fa-hackerrank"></i>
+                        </div>
+                        <div class="platform-name">HackerRank</div>
+                    </div>
+                    <div class="platform-content">
+                        <p class="platform-description">Plataforma donde resuelvo desafíos de programación y participo en competencias.</p>
+                        <div class="platform-stats">
+                            <div class="stat">
+                                <div class="stat-value">Gold</div>
+                                <div class="stat-label">Nivel</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">250+</div>
+                                <div class="stat-label">Problemas</div>
+                            </div>
+                        </div>
+                        <a href="#" class="platform-link">Ver Perfil</a>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-title" style="font-size: 2rem; margin-top: 4rem;">Tecnologías que Uso</h3>
+            <div class="skills-container">
+                <div class="skill">
+                    <i class="fab fa-html5"></i>
+                    <div class="skill-name">HTML5</div>
+                </div>
+                <div class="skill">
+                    <i class="fab fa-css3-alt"></i>
+                    <div class="skill-name">CSS3</div>
+                </div>
+                <div class="skill">
+                    <i class="fab fa-js"></i>
+                    <div class="skill-name">JavaScript</div>
+                </div>
+                <div class="skill">
+                    <i class="fab fa-react"></i>
+                    <div class="skill-name">React</div>
+                </div>
+                <div class="skill">
+                    <i class="fab fa-node-js"></i>
+                    <div class="skill-name">Node.js</div>
+                </div>
+                <div class="skill">
+                    <i class="fab fa-python"></i>
+                    <div class="skill-name">Python</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-info">
+                <p>¿Quieres colaborar en un proyecto o simplemente charlar sobre tecnología?</p>
+                <p>No dudes en contactarme a través de cualquiera de mis redes sociales o enviándome un correo electrónico.</p>
+                <a href="#" class="email-link">Enviar Email</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Conectemos</div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Mi Mundo Digital. Todos los derechos reservados. | Desarrollado con ❤️ y código
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón de scroll to top -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Efecto de aparición para las tarjetas
+        const cards = document.querySelectorAll('.platform-card, .skill');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        cards.forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

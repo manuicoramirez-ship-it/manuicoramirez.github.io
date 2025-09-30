@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acerca de mí</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Contenedor principal estilo Wikipedia */
+    .container {
+      display: flex;
+      max-width: 1200px;
+      margin: 40px auto;
+      gap: 30px;
+      padding: 20px;
+    }
+
+    /* Columna de biografía */
+    .biografia {
+      flex: 2;
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .biografia h1 {
+      color: #00e676;
+      margin-bottom: 15px;
+    }
+
+    .biografia p {
+      margin-bottom: 15px;
+      text-align: justify;
+      color: #ccc;
+    }
+
+    /* Columna derecha estilo infobox */
+    .infobox {
+      flex: 1;
+      background: #1e1e1e;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #333;
+    }
+
+    .infobox h2 {
+      background: #2b4c7e;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .infobox img {
+      width: 100%;
+      display: block;
+    }
+
+    .infobox .info {
+      padding: 15px;
+      font-size: 14px;
+    }
+
+    .infobox .info p {
+      margin: 8px 0;
+    }
+
+    .infobox .info b {
+      color: #00e676;
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado -->
+  <header>
+    <div class="logo">
+      <img src="logo.jpeg" alt="Logo" class="logo-img">
+      <h1>JMR</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido -->
+  <main class="container">
+    <!-- Biografía -->
+    <section class="biografia">
+      <h1>Sobre mí</h1>
+      <p>
+        Hola, soy <b>Jeferson</b>. Esta es mi historia personal. 
+        Nací en en un centro poblado llamdo <b>Socospata</b> y desde siempre me ha apasionado en el deporte.
+      </p>
+      <p>
+        Crecí en mi pueblo, donde transcurrió toda mi infancia y juventud. Allí, 
+        tuve la fortuna de completar todas las etapas de mi educación en el mismo 
+        colegio, el querido César Vallejo Mendoza, una institución que fue como una 
+        segunda casa para mí.
+        Aunque éramos pocos estudiantes, formábamos un grupo excepcionalmente unido y 
+        con un espíritu de superación increíble. Prácticamente en todo lo que nos proponíamos, 
+        solíamos destacar y éramos reconocidos como los mejores. Pero nuestro verdadero secreto 
+        no era solo la ambición individual, sino la colaboración y el apoyo mutuo que nos brindábamos. 
+        Éramos una pequeña familia en la que el éxito de uno era el éxito de todos, y esa complicidad 
+        se convertía en nuestra mayor fortaleza.
+        Esos años en el colegio de mi pueblo no solo me dieron una educación, sino que me enseñaron el valor de 
+        la comunidad, la solidaridad y el esfuerzo colectivo. Son raíces y recuerdos que llevo con mucho orgullo en 
+        el corazón.
+      </p>
+      <p>
+        A lo largo de mi vida he tenido la oportunidad de aprender, crecer 
+        y superar retos que me han hecho más fuerte. Me interesa mucho el 
+        mundo de la tecnologia, y siempre busco maneras de mejorar 
+        y compartir lo que sé.
+      </p>
+      <p>
+        Actualmente me dedico a [tus estudios, profesión o proyectos], y 
+        mi meta es lograr [tu meta principal].  
+        Creo que con esfuerzo y pasión todo es posible.
+      </p>
+    </section>
+
+    <!-- Info + Imagen -->
+    <aside class="infobox">
+      <h2>Tu Nombre</h2>
+      <img src="mifoto.jpg" alt="Mi foto">
+      <div class="info">
+        <p><b>Nombre completo:</b> JEFERSON MAÑUICO RAMIREZ </p>
+        <p><b>Nacimiento:</b> 02/06/2006</p>
+        <p><b>Edad:</b> 19 años</p>
+        <p><b>Nacionalidad:</b> Peruano</p>
+        <p><b>Profesión:</b> Estudiante </p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

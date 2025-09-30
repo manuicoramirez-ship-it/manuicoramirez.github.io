@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastronomía Peruana - Sabores del Perú</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #f39c12;
+            --dark-bg: #0f0f0f;
+            --dark-card: #1a1a1a;
+            --dark-text: #e0e0e0;
+            --accent-color: #2ecc71;
+            --border-color: #333;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(231, 76, 60, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(243, 156, 18, 0.05) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Encabezado */
+        header {
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(231, 76, 60, 0.1), rgba(243, 156, 18, 0.1));
+            z-index: -1;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Filtros */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .filter-btn {
+            background: var(--dark-card);
+            border: 1px solid var(--border-color);
+            color: var(--dark-text);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Grid de comidas */
+        .foods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .food-card {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .food-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(243, 156, 18, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+
+        .food-card:hover::before {
+            opacity: 1;
+        }
+
+        .food-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .food-content {
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .food-region {
+            display: inline-block;
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .food-name {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+
+        .food-name::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .food-description {
+            color: #bbb;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .food-details {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .food-detail {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: var(--dark-card);
+            margin: 5% auto;
+            max-width: 900px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            animation: modalFadeIn 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #aaa;
+            transition: color 0.3s;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.5);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: white;
+            background: rgba(231, 76, 60, 0.8);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-title {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .modal-region {
+            display: inline-block;
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .modal-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+
+        .ingredients-list {
+            margin-bottom: 25px;
+        }
+
+        .ingredients-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+
+        .ingredients-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .ingredients {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .ingredient {
+            background: rgba(46, 204, 113, 0.1);
+            color: var(--accent-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            color: #777;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-text {
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--dark-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .foods-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+            }
+            
+            .modal-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <h1>Mis platos favoritos </h1>
+            <p class="subtitle">Descubre la riqueza y diversidad de la gastronomía peruana, reconocida mundialmente por su fusión de sabores y técnicas ancestrales.</p>
+        </header>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="costa">Costa</button>
+            <button class="filter-btn" data-filter="sierra">Sierra</button>
+            <button class="filter-btn" data-filter="selva">Selva</button>
+            <button class="filter-btn" data-filter="popular">Más Populares</button>
+        </div>
+
+        <div class="foods-grid">
+            <!-- Comida 1 -->
+            <div class="food-card" data-region="costa" data-popular="true">
+                <img src="ceviche.jpeg" alt="Ceviche" class="food-image">
+                <div class="food-content">
+                    <span class="food-region">Costa</span>
+                    <h2 class="food-name">Ceviche</h2>
+                    <p class="food-description">Plato bandera de la gastronomía peruana. Pescado fresco marinado en jugo de limón, acompañado de cebolla, camote, choclo y cancha serrana.</p>
+                    <div class="food-details">
+                        <div class="food-detail">
+                            <i class="fas fa-clock"></i> 30 min
+                        </div>
+                        <div class="food-detail">
+                            <i class="fas fa-utensils"></i> Plato principal
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comida 2 -->
+            <div class="food-card" data-region="sierra" data-popular="true">
+                <img src="lomo.jpeg" alt="Lomo Saltado" class="food-image">
+                <div class="food-content">
+                    <span class="food-region">Sierra</span>
+                    <h2 class="food-name">Lomo Saltado</h2>
+                    <p class="food-description">Fusión de sabores peruanos y orientales. Tiras de lomo de res salteadas con cebolla, tomate, ají y papas fritas, servidas con arroz blanco.</p>
+                    <div class="food-details">
+                        <div class="food-detail">
+                            <i class="fas fa-clock"></i> 45 min
+                        </div>
+                        <div class="food-detail">
+                            <i class="fas fa-utensils"></i> Plato principal
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comida 3 -->
+            <div class="food-card" data-region="selva">
+                <img src="tacacho.jpeg" alt="Tacacho con Cecina" class="food-image">
+                <div class="food-content">
+                    <span class="food-region">Selva</span>
+                    <h2 class="food-name">Tacacho con Cecina</h2>
+                    <p class="food-description">Plato típico de la selva peruana. Bolas de plátano verde asado y machacado mezclado con manteca, acompañado de cecina (carne de cerdo seca y ahumada).</p>
+                    <div class="food-details">
+                        <div class="food-detail">
+                            <i class="fas fa-clock"></i> 60 min
+                        </div>
+                        <div class="food-detail">
+                            <i class="fas fa-utensils"></i> Plato principal
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comida 4 -->
+            <div class="food-card" data-region="costa" data-popular="true">
+                <img src="aji.jpeg" alt="Aji de Gallina" class="food-image">
+                <div class="food-content">
+                    <span class="food-region">Costa</span>
+                    <h2 class="food-name">Ají de Gallina</h2>
+                    <p class="food-description">Crema suave a base de ají amarillo, pecanas y pan, con gallina desmenuzada. Servido con papas cocidas, huevo duro y aceitunas.</p>
+                    <div class="food-details">
+                        <div class="food-detail">
+                            <i class="fas fa-clock"></i> 60 min
+                        </div>
+                        <div class="food-detail">
+                            <i class="fas fa-utensils"></i> Plato principal
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comida 5 -->
+            <div class="food-card" data-region="sierra">
+                <img src="rocoto.jpeg" alt="Rocoto Relleno" class="food-image">
+                <div class="food-content">
+                    <span class="food-region">Sierra</span>
+                    <h2 class="food-name">Rocoto Relleno</h2>
+                    <p class="food-description">Plato emblemático de Arequipa. Rocotos desvenados y rellenos de carne molida, queso y hierbas aromáticas, gratinados al horno.</p>
+                    <div class="food-details">
+                        <div class="food-detail">
+                            <i class="fas fa-clock"></i> 90 min
+                        </div>
+                        <div class="food-detail">
+                            <i class="fas fa-utensils"></i> Plato principal
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comida 6 -->
+            <div class="food-card" data-region="sierra">
+                <img src="cuy.jpeg" alt="Cuy Chactado" class="food-image">
+                <div class="food-content">
+                    <span class="food-region">Sierra</span>
+                    <h2 class="food-name">Cuy Chactado</h2>
+                    <p class="food-description">Plato típico de la sierra peruana, tradicional en regiones como Arequipa, Ayacucho, Cajamarca y Cusco. Consiste en un cuy entero frito en abundante aceite, presionado con una piedra o plancha para que quede crocante, acompañado de papas, ensalada criolla y mote.</p>
+                    <div class="food-details">
+                        <div class="food-detail">
+                            <i class="fas fa-clock"></i> 90 min
+                        </div>
+                        <div class="food-detail">
+                            <i class="fas fa-utensils"></i> Plato principal
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para mostrar detalles -->
+        <div id="foodModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <img src="" alt="" class="modal-image" id="modalImage">
+                <div class="modal-body">
+                    <span class="modal-region" id="modalRegion">Región</span>
+                    <h2 class="modal-title" id="modalTitle">Nombre del Plato</h2>
+                    <p class="modal-description" id="modalDescription">Descripción del plato.</p>
+                    
+                    <div class="ingredients-list">
+                        <h3 class="ingredients-title">Ingredientes Principales</h3>
+                        <div class="ingredients" id="modalIngredients">
+                            <!-- Los ingredientes se cargarán dinámicamente aquí -->
+                        </div>
+                    </div>
+                    
+                    <div class="food-details">
+                        <div class="food-detail">
+                            <i class="fas fa-clock"></i> <span id="modalTime">Tiempo de preparación</span>
+                        </div>
+                        <div class="food-detail">
+                            <i class="fas fa-utensils"></i> <span id="modalType">Tipo de plato</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-logo">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <p class="footer-text">La gastronomía peruana es una de las más diversas y sabrosas del mundo, con influencias indígenas, europeas, africanas y asiáticas.</p>
+            <p>&copy; 2024 Sabores del Perú - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        // Datos de las comidas peruanas
+        const foodData = {
+            "Ceviche": {
+                region: "Costa",
+                image: "ceviche.jpeg",
+                description: "El ceviche es el plato bandera de la gastronomía peruana. Consiste en pescado fresco cortado en trozos y marinado en jugo de limón, acompañado de cebolla roja en juliana, ají limo, culantro y sal. Se sirve tradicionalmente con camote, choclo y cancha serrana. Su preparación es rápida y debe consumirse inmediatamente para disfrutar de su frescura.",
+                time: "30 min",
+                type: "Plato principal",
+                ingredients: ["Pescado blanco", "Limón", "Cebolla roja", "Ají limo", "Culantro", "Camote", "Choclo", "Cancha serrana"]
+            },
+            "Lomo Saltado": {
+                region: "Sierra",
+                image: "lomo.jpeg",
+                description: "El Lomo Saltado es un plato que representa la fusión de la cocina peruana con la china. Consiste en tiras de lomo de res salteadas con cebolla, tomate, ají amarillo y diversas especias, servidas sobre papas fritas y acompañadas de arroz blanco. Es uno de los platos más populares en las cartas de los restaurantes peruanos.",
+                time: "45 min",
+                type: "Plato principal",
+                ingredients: ["Lomo de res", "Cebolla", "Tomate", "Ají amarillo", "Sillao", "Vinagre", "Papas", "Arroz"]
+            },
+            "Tacacho con Cecina": {
+                region: "Selva",
+                image: "tacacho.jpeg",
+                description: "El Tacacho con Cecina es un plato tradicional de la selva peruana. El tacacho se prepara con plátano verde asado o frito, que luego se machaca y se mezcla con manteca formando bolas. Se acompaña con cecina, que es carne de cerdo sazonada y ahumada, y a veces también con chorizo. Es un plato muy energético y sabroso.",
+                time: "60 min",
+                type: "Plato principal",
+                ingredients: ["Plátano verde", "Manteca", "Cecina", "Chorizo", "Sal", "Ajos"]
+            },
+            "Ají de Gallina": {
+                region: "Costa",
+                image: "aji.jpeg",
+                description: "El Ají de Gallina es un plato cremoso y suave que combina gallina desmenuzada con una salsa a base de ají amarillo, pan remojado en caldo, leche evaporada y nueces. Se sirve tradicionalmente con papas cocidas, huevo duro, aceitunas y arroz blanco. Es un plato que evoca la cocina criolla peruana en su máxima expresión.",
+                time: "60 min",
+                type: "Plato principal",
+                ingredients: ["Gallina", "Ají amarillo", "Pan", "Leche evaporada", "Nueces", "Papas", "Huevo", "Aceitunas"]
+            },
+            "Rocoto Relleno": {
+                region: "Sierra",
+                image: "rocoto.jpeg",
+                description: "El Rocoto Relleno es un plato emblemático de la ciudad de Arequipa. Consiste en rocotos (una variedad de pimiento picante) desvenados y rellenos de carne molida, cebolla, ají panca, maní, pasas y queso, gratinados al horno. Aunque es picante, su preparación mitiga el ardor, resultando en un plato de sabores complejos y deliciosos.",
+                time: "90 min",
+                type: "Plato principal",
+                ingredients: ["Rocotos", "Carne molida", "Cebolla", "Ají panca", "Maní", "Pasas", "Queso", "Huevo"]
+            },
+            "Cuy Chactado": {
+                region: "Sierre",
+                image: "cuy.jpeg",
+                description: "El Cuy Chactado es un plato típico de la sierra peruana, especialmente tradicional en las regiones de Arequipa, Cajamarca, Ayacucho y Cusco. Se prepara friendo el cuy entero en abundante aceite, presionándolo con una piedra o plancha caliente para que quede crocante. Es un plato ancestral que representa la riqueza gastronómica de los Andes y suele servirse en fiestas patronales y celebraciones familiares.",
+                time: "90 min",
+                type: "Plato principal",
+                ingredients: ["Cuy entero", "Harina de maíz o trigo", "Sal", "Pimienta", "Comino", "Aceite", "Limón", "Papas", "Cebolla", "Tomate", "Ají", "Mote o choclo"]
+            }
+        };
+
+        // Referencias a elementos del DOM
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const foodCards = document.querySelectorAll('.food-card');
+        const modal = document.getElementById('foodModal');
+        const closeBtn = document.querySelector('.close-btn');
+        const modalImage = document.getElementById('modalImage');
+        const modalRegion = document.getElementById('modalRegion');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalIngredients = document.getElementById('modalIngredients');
+        const modalTime = document.getElementById('modalTime');
+        const modalType = document.getElementById('modalType');
+
+        // Filtros de comidas
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remover clase active de todos los botones
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Agregar clase active al botón clickeado
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                foodCards.forEach(card => {
+                    if (filter === 'all') {
+                        card.style.display = 'block';
+                    } else if (filter === 'popular') {
+                        if (card.getAttribute('data-popular') === 'true') {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    } else {
+                        if (card.getAttribute('data-region') === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+
+        // Abrir modal al hacer clic en una tarjeta de comida
+        foodCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const foodName = card.querySelector('.food-name').textContent;
+                const foodDataItem = foodData[foodName];
+                
+                if (foodDataItem) {
+                    // Actualizar información del modal
+                    modalImage.src = foodDataItem.image;
+                    modalImage.alt = foodName;
+                    modalRegion.textContent = foodDataItem.region;
+                    modalTitle.textContent = foodName;
+                    modalDescription.textContent = foodDataItem.description;
+                    modalTime.textContent = foodDataItem.time;
+                    modalType.textContent = foodDataItem.type;
+                    
+                    // Cargar ingredientes
+                    modalIngredients.innerHTML = '';
+                    foodDataItem.ingredients.forEach(ingredient => {
+                        const ingredientElement = document.createElement('span');
+                        ingredientElement.className = 'ingredient';
+                        ingredientElement.textContent = ingredient;
+                        modalIngredients.appendChild(ingredientElement);
+                    });
+                    
+                    // Mostrar modal
+                    modal.style.display = 'block';
+                }
+            });
+        });
+
+        // Cerrar modal
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Cerrar modal al hacer clic fuera del contenido
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
